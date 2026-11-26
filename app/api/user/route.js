@@ -4,27 +4,17 @@ import User from "@/models/User.js";
 import encrypt from "@/lib/encrypted.js";
 import { getServerSession } from "next-auth";
 import decrypt from "@/lib/decrypted";
+import Payment from "@/models/Payment";
 import { authOptions } from "@/app/api/auth/[...nextauth]/route.js";
 import { handler } from "@/app/api/auth/[...nextauth]/route.js";
 
-export async function getAllUsers() {
-    try{
-        await connectDB()
-        const users=await User.find({}).lean()
-        return users
-    }catch(error){
-        return error.message
-    }
-}
 
 export async function GET(request) {
     try {
         await connectDB();
         const session = await getServerSession(authOptions);
         const {searchParams}=new URL(request.url)
-        console.log("I am in backend")
         const username=searchParams.get("username")
-        console.log(username)
         // if ((!session?.user?.email && !session?.provider) || !username ) {
         //     return NextResponse.json(
         //         { message: "Unauthorized" },

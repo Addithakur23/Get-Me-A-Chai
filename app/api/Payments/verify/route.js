@@ -13,7 +13,6 @@ export async function GET(request){
        const session = await getServerSession(authOptions);
         const {searchParams}=new URL(request.url)
         const username=searchParams.get("username")
-        console.log(username)
        const creator=await User.findOne({Username:session?.user?.username ?? username})
      const response=await Payment.find({creatorId:creator._id}).sort({Amount:-1}).limit(10)
      const all=await Payment.find({ creatorId:creator._id})
