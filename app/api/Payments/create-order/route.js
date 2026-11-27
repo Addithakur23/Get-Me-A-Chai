@@ -24,6 +24,7 @@ import connectDB from "@/lib/mongoConnect.js";
         creator.Razorpay.secret,
         creator.Razorpay.iv
     )
+    console.log("secret",secret)
     const razorpay=new Razorpay({
         key_id:creator.Razorpay.ID,
         key_secret:secret
