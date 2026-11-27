@@ -19,6 +19,7 @@ import connectDB from "@/lib/mongoConnect.js";
             {status:400})
     
         }
+        console.log("creator",creator)
     const secret=decrypt(
         creator.Razorpay.secret,
         creator.Razorpay.iv
@@ -27,12 +28,12 @@ import connectDB from "@/lib/mongoConnect.js";
         key_id:creator.Razorpay.ID,
         key_secret:secret
     })
+
     const order=await razorpay.orders.create({
         amount:body.payerAmount*100,
         currency:"INR",
         receipt:`receipt_${Date.now()}`
     })
-    console.log("creator",creator)
     
     return NextResponse.json(order,{status:201})
 }catch (error) {
