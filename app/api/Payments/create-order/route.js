@@ -30,6 +30,7 @@ import connectDB from "@/lib/mongoConnect.js";
         key_secret:secret
     })
      console.log("razorpay",razorpay)
+     console.log("amount",body.payerAmount*100)
     const order=await razorpay.orders.create({
         amount:body.payerAmount*100,
         currency:"INR",
