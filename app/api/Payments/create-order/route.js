@@ -35,6 +35,7 @@ import connectDB from "@/lib/mongoConnect.js";
         currency:"INR",
         receipt:`receipt_${Date.now()}`
     })
+  console.log("order",order)
     
     return NextResponse.json(order,{status:201})
 }catch (error) {
