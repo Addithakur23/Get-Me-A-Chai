@@ -95,7 +95,7 @@ setRazorpay_secret(user.Razorpay?.secret ??"");
        <input type="text" className='input flex items-center my-2 rounded-[10px] border-none bg-gray-700 p-2.5'  value={Username} onChange={(e)=>{setUsername(e.target.value) ,setChange(true)}} onFocus={handleFocus}/>
 
        <div className="About_yourself">About Yourself</div>
-       <input type="text" className='input flex items-center my-2 rounded-[10px] border-none bg-gray-700 p-2.5'  value={About} onChange={(e)=>{setAbout(e.target.value) ,setChange(true)}} onFocus={handleFocus}/>
+       <input type="text" className='input flex items-center my-2 rounded-[10px] border-none bg-gray-700 p-2.5'  value={About} onChange={(e)=>{setAbout(e.target.value) ,setChange(true)}} onFocus={handleFocus} maxLength={46}/>
 
          <div className="profilePicture">Profile Picture</div>
        <input type="text" className='input flex items-center my-2 rounded-[10px] border-none bg-gray-700 p-2.5'  value={Profile_picture} onChange={(e)=>{setProfile_picture(e.target.value) ,setChange(true)}} onFocus={handleFocus}/>
