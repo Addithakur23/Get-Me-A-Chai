@@ -34,6 +34,7 @@ const page = () => {
         setName(user.Name ?? session.user.name);
 setEmail(user.Email ?? session.user?.email ?? "pundhiraditya428@gmail.com");
 setUsername(user.Username ?? session.user.name);
+setAbout(user.About??"")
 setProfile_picture(user.Profile_picture ?? session.user.image);
 setCover_picture(user.Cover_picture ?? "/roman 2.jpg");
 setRazorpay_ID(user.Razorpay?.ID ??"");
