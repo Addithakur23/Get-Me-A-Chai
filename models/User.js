@@ -3,6 +3,7 @@ const UserSchema=new mongoose.Schema({
     Name:String,
     Email:String,
     Username:String,
+    About:String,
     Profile_picture:String,
     Cover_picture:String,
     Provider:{

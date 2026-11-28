@@ -15,6 +15,7 @@ const page = () => {
   const [Cover_picture, setCover_picture] = useState("/roman 2.jpg")
   const [Razorpay_ID, setRazorpay_ID] = useState("rzp_test_TemDUYWupwbj65")
   const [Razorpay_secret, setRazorpay_secret] = useState("")
+  const [About, setAbout] = useState("")
   const [Success, setSuccess] = useState(false)
   const [Change, setChange] = useState(false)
     const [Provider, setProvider] = useState("")
@@ -51,7 +52,7 @@ setRazorpay_secret(user.Razorpay?.secret ??"");
       if(Username.includes(" ")){
          alert("Username cannot contain spaces and @")
       }
-      const response=await fetch("/api/user",{method:"POST", headers:{"Content-type":"application/json"},body:JSON.stringify({Name,Email,Username,Profile_picture,Cover_picture,Provider,ProviderAccountID,Razorpay_ID,Razorpay_secret})})
+      const response=await fetch("/api/user",{method:"POST", headers:{"Content-type":"application/json"},body:JSON.stringify({Name,Email,Username,Profile_picture,About,Cover_picture,Provider,ProviderAccountID,Razorpay_ID,Razorpay_secret})})
       if(response.status==400){
         alert("User already exists")
         return
@@ -65,10 +66,11 @@ setRazorpay_secret(user.Razorpay?.secret ??"");
         }, 1500);
       }
       const data=await response.json()
+      console.log(data)
     }
 
     async function updateUser() {
-      const response=await fetch("/api/user",{method:"PUT", headers:{"Content-type":"application/json"},body:JSON.stringify({Name,Email,Username,Profile_picture,Cover_picture,Razorpay_ID,Razorpay_secret})})
+      const response=await fetch("/api/user",{method:"PUT", headers:{"Content-type":"application/json"},body:JSON.stringify({Name,Email,Username,About,Profile_picture,Cover_picture,Razorpay_ID,Razorpay_secret})})
       if(response.ok){
         alert("Data Updated Successfully!!!")
       }
@@ -90,6 +92,9 @@ setRazorpay_secret(user.Razorpay?.secret ??"");
 
        <div className="username">Username</div>
        <input type="text" className='input flex items-center my-2 rounded-[10px] border-none bg-gray-700 p-2.5'  value={Username} onChange={(e)=>{setUsername(e.target.value) ,setChange(true)}} onFocus={handleFocus}/>
+
+       <div className="About_yourself">About Yourself</div>
+       <input type="text" className='input flex items-center my-2 rounded-[10px] border-none bg-gray-700 p-2.5'  value={About} onChange={(e)=>{setAbout(e.target.value) ,setChange(true)}} onFocus={handleFocus}/>
 
          <div className="profilePicture">Profile Picture</div>
        <input type="text" className='input flex items-center my-2 rounded-[10px] border-none bg-gray-700 p-2.5'  value={Profile_picture} onChange={(e)=>{setProfile_picture(e.target.value) ,setChange(true)}} onFocus={handleFocus}/>

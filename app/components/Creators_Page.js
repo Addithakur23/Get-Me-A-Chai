@@ -36,7 +36,7 @@ const Creators_Page = ({creators,Loading,Search}) => {
       </div>
       </div>
 
-      <div className='creatorAbout text-sm mb-5'>lets help {creator.Name}</div>
+      <div className='creatorAbout text-sm mb-5'>{creator.About}</div>
       <div className="supporterInfo flex justify-between">
       <div className="appIntro flex items-center justify-center font-bold text-sm mt-4 mb-4  gap-2.75">
       <img src="\tea_cup_image-removebg-preview.png" alt="" width={20}/>

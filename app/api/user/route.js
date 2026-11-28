@@ -38,6 +38,7 @@ export async function GET(request) {
     Name: user.Name,
     Email: user.Email,
     Username: user.Username,
+    About:user.About,
     Profile_picture: user.Profile_picture,
     Cover_picture: user.Cover_picture,
     Razorpay: {
@@ -61,6 +62,7 @@ export async function PUT(request){
         const update={
             Name:body.Name,
             Username:body.Username,
+            About:body.About,
             Profile_picture:body.Profile_picture,
             Cover_picture:body.Cover_picture,
             "Razorpay.ID":body.Razorpay_ID
@@ -98,6 +100,7 @@ export async function POST(request){
             Name:body.Name,
             Email:body.Email,
             Username:body.Username,
+            About:body.About,
             Profile_picture:body.Profile_picture,
             Cover_picture:body.Cover_picture,
             Provider:body.Provider,

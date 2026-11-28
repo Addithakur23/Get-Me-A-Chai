@@ -13,6 +13,7 @@ export async function GET(){
            _id:user._id.toString(),
            paymentCount:await Payment.countDocuments({creatorId:user._id}),
            Username:user.Username,
+           About:user.About,
            Name:user.Name,
            Email:user.Email,
            Provider:user.provider
