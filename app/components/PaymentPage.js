@@ -109,7 +109,7 @@ const PaymentPage = ({username}) => {
         </div>
         <div className="userInfo flex relative bottom-[24px] flex-col justify-center items-center gap-2.25 text-gray-400">
           <div className="name font-medium text-white">@{User.Username}</div>
-          <div className="nameText text-[13px]">{User.About}</div>
+          <div className="nameText text-[13px]">{User.About ??`Lets help ${User.Name} get a chai!`}</div>
           <div className="payments text-[13px]">{Payers?.totalPayments} payments . ₹{Payers?.totalAmount} raised</div>
         </div>
 
