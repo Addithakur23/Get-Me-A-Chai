@@ -1,4 +1,6 @@
+import Username from "@/app/[username]/page";
 import mongoose, { Schema } from "mongoose";
+import Email from "next-auth/providers/email";
 const UserSchema=new mongoose.Schema({
     Name:String,
     Email:String,
@@ -20,5 +22,7 @@ const UserSchema=new mongoose.Schema({
         iv:String
     }
 })
+
+UserSchema.index({Username:1,Email:1,Provider:1})
 
 export default mongoose.models.User ||mongoose.model("User",UserSchema)
