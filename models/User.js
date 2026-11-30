@@ -1,6 +1,4 @@
-import Username from "@/app/[username]/page";
 import mongoose, { Schema } from "mongoose";
-import Email from "next-auth/providers/email";
 const UserSchema=new mongoose.Schema({
     Name:String,
     Email:String,
