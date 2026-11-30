@@ -18,5 +18,5 @@ const PaymentSchema=new mongoose.Schema({
 },
 {timestamps:true}
 )
-
+PaymentSchema.index({creatorId:1})
 export default mongoose.models.Payment ||mongoose.model("Payment",PaymentSchema)
