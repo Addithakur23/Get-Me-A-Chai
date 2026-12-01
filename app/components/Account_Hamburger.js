@@ -12,11 +12,12 @@ const Account_Hamburger = () => {
       async function fetchUserData(){
          const user= await fetch('/api/user')
           const userData=await user.json()
-         setUserData(userData)
-         console.log("userData",UserData)
-
+          setUserData(userData)
+          console.log("userData",UserData)
+          
         }
         fetchUserData()
+        if(!UserData) return <div>Loading...</div> 
       }catch(err){
         console.log("Error in fetching user data",err.message)
      }
