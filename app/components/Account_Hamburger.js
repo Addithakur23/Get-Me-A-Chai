@@ -17,7 +17,7 @@ const Account_Hamburger = () => {
           
         }
         fetchUserData()
-        if(!UserData) return <div>Loading...</div> 
+        // if(!UserData) return <div>Loading...</div> 
       }catch(err){
         console.log("Error in fetching user data",err.message)
      }
