@@ -25,13 +25,13 @@ const Account_Hamburger = () => {
    }, [])
   //  if(!UserData) return <div>Loading...</div>
   return (<>
-    {UserData?<div className="dashboardOptionBox flex max-sm:top-[102px] flex-col w-[12%] absolute top-13.75 right-0.75 max-sm:w-[32%] max-sm:right-[43px] max-md:w-[25%] max-md:right-[35px] max-lg:w-[22%] max-lg:right-[25px]">
-      <div className="dashboardOptions flex flex-col z-300 overflow-hidden bg-gray-500 w-full rounded-[7px]">
-    <Link href="/Dashboard"><button className='DashButton hover:bg-gray-500 py-1.5 px-[18px] cursor-pointer flex border-none w-full bg-gray-400'>Dashboard</button></Link>
-      <Link href={`/${UserData?.Username ??"Addi"}`}><button className='DashButton hover:bg-gray-500 py-1.5 px-4.5 cursor-pointer flex border-none w-full bg-gray-400'>Your Page</button></Link>
-    <button className='DashButton hover:bg-gray-500 py-1.5 px-4.5 cursor-pointer flex border-none w-full bg-gray-400' onClick={()=>{signOut({callbackUrl:"/login"})}}>Sign Out</button>
-      </div>
-      </div>:<div>Loading...</div>}</>
+    <div className="dashboardOptionBox flex max-sm:top-[102px] flex-col w-[12%] absolute top-13.75 right-0.75 max-sm:w-[32%] max-sm:right-[43px] max-md:w-[25%] max-md:right-[35px] max-lg:w-[22%] max-lg:right-[25px]">
+    {UserData ?<div className="dashboardOptions flex flex-col z-300 overflow-hidden bg-gray-500 w-full rounded-[7px]">
+  <Link href="/Dashboard"><button className='DashButton hover:bg-gray-500 py-1.5 px-[18px] cursor-pointer flex border-none w-full bg-gray-400'>Dashboard</button></Link>
+    <Link href={`/${UserData?.Username ??"Addi"}`}><button className='DashButton hover:bg-gray-500 py-1.5 px-4.5 cursor-pointer flex border-none w-full bg-gray-400'>Your Page</button></Link>
+  <button className='DashButton hover:bg-gray-500 py-1.5 px-4.5 cursor-pointer flex border-none w-full bg-gray-400' onClick={()=>{signOut({callbackUrl:"/login"})}}>Sign Out</button>
+    </div>:"Loading..."}
+      </div></>
   )
 }
 
