@@ -3,7 +3,7 @@ import Link from 'next/link'
 import React from 'react'
 
 const Creators_Page = ({creators,Loading,Search}) => {
-  if(Loading) return <div className='mt-2'>Loading creators ...</div>
+  if(Loading) return <div className='mt-3 text-center text-lg'>Loading creators ...</div>
   if(creators.length===0) return <div>No creators found.</div>
   const gradients=[  "from-purple-500 to-fuchsia-500",
   "from-indigo-500 to-purple-500",
